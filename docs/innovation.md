@@ -325,12 +325,12 @@ RAG 检索（`rag.py`，204 行）采用双 collection 设计：
 
 | 技术能力 | 核心代码 | 测试文件 | 测试用例数 |
 |---|---|---|---|
-| 安全型 AI Agent | `validators.py` (591行) + `whitelist.py` (512行) | `test_validation.py` + `test_core_fixes.py` + `test_plan_generator.py` + `test_ratio_metric_guard.py` | 36+24+21+31 = 112 |
-| 确定性结果解释 | `result_explainer.py` (953行) | `test_result_explainer.py` + `test_explanation_display.py` | 90+27 = 117 |
+| 安全型 AI Agent | `validators.py` (590行) + `whitelist.py` (511行) | `test_validation.py` + `test_core_fixes.py` + `test_plan_generator.py` + `test_ratio_metric_guard.py` | 36+24+21+31 = 112 |
+| 确定性结果解释 | `result_explainer.py` (952行) | `test_result_explainer.py` + `test_explanation_display.py` | 90+27 = 117 |
 | 异常检测双重判定 | `whitelist.py:346-471` | `test_anomaly_detection.py` + `test_period_comparison.py` | 40+51 = 91 |
-| 企业 RAG 双 Collection | `rag.py` (204行) | `test_rag.py` + `test_rag_integration.py` | 15+33 = 48 |
-| 通用数据集适配 | `field_profile.py` (101行) + `data_quality.py` (268行) | `test_universal_csv.py` + `test_cross_dataset_e2e.py` + `test_field_profile.py` + `test_data_quality.py` | 47+10+19+27 = 103 |
-| 多对话文件隔离 | `app.py:137-321` | `test_conversation_management.py` + `test_conversation_file_isolation.py` | 9+11 = 20 |
+| 企业 RAG 双 Collection | `rag.py` (203行) | `test_rag.py` + `test_rag_integration.py` | 15+33 = 48 |
+| 通用数据集适配 | `field_profile.py` (100行) + `data_quality.py` (267行) | `test_universal_csv.py` + `test_cross_dataset_e2e.py` + `test_field_profile.py` + `test_data_quality.py` | 47+10+19+27 = 103 |
+| 多对话文件隔离 | `app.py:197-321` | `test_conversation_management.py` + `test_conversation_file_isolation.py` | 9+11 = 20 |
 
 > **统计口径说明**：上表按测试文件的**主要覆盖领域**归类。部分测试文件（如 `test_agent_integration.py` 的 71 个用例）覆盖完整 Agent 调用链，不专属于单一技术能力，未重复计入上表。上表用例数为各测试文件的独立用例数之和，不存在跨文件重复计数。
 

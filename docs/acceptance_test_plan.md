@@ -146,16 +146,16 @@
 
 | ID | 场景 | 操作 | 预期排序行为 | 验证模块 | 已有覆盖 |
 |---|---|---|---|---|---|
-| AC-10 | groupby_agg 排序 | groupby_agg | **按 group_by 列排序**（非聚合结果列）— 当前行为 | whitelist._groupby_agg | 无 |
+| AC-10 | groupby_agg 排序 | groupby_agg | 支持 `sort` 参数：按分组字段 / 聚合列 / 结果列排序，asc/desc 可控 | whitelist._groupby_agg | test_groupby_same_column |
 | AC-11 | date_groupby_agg 排序 | date_groupby_agg | 按时间粒度升序 | whitelist._date_groupby_agg | test_core_fixes |
 | AC-12 | nunique_topn 排序 | groupby_nunique_topn | 按计数降序 | whitelist._groupby_nunique_topn | test_core_fixes |
-| AC-13 | ⚠️ groupby_agg 无法按聚合结果排序 | — | **GAP：schema 无 sort 参数**，用户"从高到低"需求无法满足 | validators.GROUPBY_AGG_SCHEMA | 无 |
+| AC-13 | groupby_agg 按聚合结果排序 | groupby_agg | **已实现**：schema 含 `sort`（by/order），支持"从高到低" | validators.GROUPBY_AGG_SCHEMA | test_groupby_same_column |
 
 **关键发现**：
-- `_groupby_agg`（whitelist.py:68-87）**无显式排序**，依赖 pandas groupby 默认顺序（按 group_by 列排序）
+- `_groupby_agg`（whitelist.py:101-107）**支持 `sort` 参数**：按指定字段（分组字段/聚合列/结果列）排序，`ascending=(order=="asc")`
 - `_date_groupby_agg`（whitelist.py:119）显式 `sort_values(granularity)` 升序
 - `_groupby_nunique_topn`（whitelist.py:139）显式 `sort_values(count_col_name, ascending=False)` 降序
-- `GROUPBY_AGG_SCHEMA`（validators.py:87-102）**无 sort 参数**，用户"按类别统计指标值从高到低"无法实现
+- `GROUPBY_AGG_SCHEMA`（validators.py:101）**含 `sort` 参数**（by/order），支持"按类别统计指标值从高到低"
 
 **AC-10 验证要点**：构造 groupby_agg 计划，执行后断言结果按 group_by 列（而非聚合结果列）排序。这记录了当前行为，为未来添加 sort 参数提供基线。
 

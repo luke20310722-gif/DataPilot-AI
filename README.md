@@ -40,6 +40,20 @@ DataPilot 是一个**安全型智能数据分析 Agent**：大模型只生成结
 
 ---
 
+## 产品预览
+
+| 首页 KPI 与数据概览 | 数据预览与字段画像 |
+|---|---|
+| ![dashboard](docs/images/dashboard.png) | ![data_profile](docs/images/data_profile.png) |
+
+| 自然语言分析（月度趋势） | 同比环比 | 异常检测 |
+|---|---|---|
+| ![agent_analysis](docs/images/agent_analysis.png) | ![period_comparison](docs/images/period_comparison.png) | ![anomaly_detection](docs/images/anomaly_detection.png) |
+
+> 全部截图来自真实运行界面（内置 Superstore 示例数据集）。
+
+---
+
 ## 系统架构
 
 ```mermaid
@@ -78,28 +92,47 @@ flowchart LR
 
 ## 运行方式
 
-```powershell
-# 1. 进入项目目录
-cd DataPilot
-
-# 2. 创建并激活虚拟环境
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-
-# 3. 安装依赖
-pip install -r requirements.txt
-pip install numpy langchain-core pytest
-
-# 4. 配置 DeepSeek API Key（项目根目录新建 .env）
-#    DEEPSEEK_API_KEY=你的密钥
-
-# 5. 启动
-streamlit run app.py
+### 1. 克隆仓库
+```bash
+git clone https://github.com/luke20310722-gif/DataPilot-AI.git
+cd DataPilot-AI
 ```
 
-浏览器访问 `http://localhost:8501`。首次启动加载 Embedding 模型与构建 Chroma 向量库，耗时较长；后续提问使用缓存。
+### 2. 创建并激活虚拟环境（Python 3.10+）
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+```
 
-**示例提问**：`总销售额是多少` · `按地区统计销售额从高到低` · `月度销售额趋势` · `各地区的销售额同比` · `检测销售额异常波动`
+### 3. 安装依赖
+```bash
+pip install -r requirements.txt
+```
+> `requirements.txt` 为运行依赖；开发/测试另需 `pip install pytest`。
+
+### 4. 配置 DeepSeek API Key
+在项目根目录新建 `.env` 文件：
+```
+DEEPSEEK_API_KEY=你的密钥
+```
+
+### 5. 启动
+```bash
+streamlit run app.py
+```
+浏览器访问 `http://localhost:8501`。
+
+> **首次启动**会加载 HuggingFace Embedding 模型（约 390 MB）并构建 Chroma 向量库，耗时较长（数十秒）；后续提问使用内存缓存。
+
+### 基本功能示例
+- `总销售额是多少`
+- `按地区统计销售额从高到低`
+- `月度销售额趋势`
+- `各地区的销售额同比`
+- `检测销售额异常波动`
+
+### 数据集说明
+内置 `data/superstore_clean.csv` 为 **Global Superstore 公开示例数据集**（51,290 行 × 24 列），用于功能演示与分析流程展示，不代表任何真实企业的私密数据；也可在左侧上传自定义 UTF-8 CSV。
 
 ---
 
@@ -108,8 +141,10 @@ streamlit run app.py
 主项目测试（`pytest tests/ -q`，Windows / Python 3.13）：
 
 ```
-991 passed, 6 skipped
+942 passed, 6 skipped
 ```
+
+> 测试收集 948 项（`pytest --collect-only`）；`tests/acceptance_skeleton_template.py` 为未完成的设计骨架模板（49 项），已改为不被 pytest 收集的模板文件名，**未计入通过统计**。
 
 覆盖：六种算子、L1–L4 四层校验、RAG 检索、结果解释、多对话与文件隔离、通用 CSV 适配、首页仪表盘与可视化、证据与安全。测试方案详见 [`docs/acceptance_test_plan.md`](docs/acceptance_test_plan.md)。
 

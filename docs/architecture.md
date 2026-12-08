@@ -112,17 +112,19 @@ graph TB
 
 | 模块 | 文件 | 行数 | 职责 | 依赖 |
 |---|---|---|---|---|
-| 前端 | `app.py` | 474 | Streamlit Web 界面、对话管理、文件上传、结果展示 | agent, data_quality, explanation_display |
-| 核心调度 | `src/agent.py` | 1244 | 编排完整调用链、日期预处理、计划后检查、图表生成 | llm, rag, plan_generator, validators, whitelist, field_profile, result_explainer |
-| LLM 客户端 | `src/llm.py` | 13 | DeepSeek API 封装 | langchain_openai |
-| RAG 检索 | `src/rag.py` | 204 | 双 collection 向量检索 | langchain_community, Chroma, HuggingFace |
-| 计划生成 | `src/plan_generator.py` | 270 | LLM 计划生成 + 失败重试反思 | llm, validators |
-| 四层验证 | `src/validators.py` | 591 | L1-L4 计划校验 | jsonschema, pandas |
-| 白名单执行 | `src/whitelist.py` | 512 | 六种算子执行 + 资源限制 | validators, pandas, numpy |
-| 结果解释 | `src/result_explainer.py` | 953 | 确定性 Finding 提取 + LLM 建议 + 校验组装 | validators |
-| 解释展示 | `src/explanation_display.py` | 77 | Streamlit 解释渲染 | streamlit |
-| 字段画像 | `src/field_profile.py` | 101 | 纯 Python 字段画像生成 | pandas |
-| 数据质量 | `src/data_quality.py` | 268 | 纯 Python 数据质量检查 | pandas, numpy |
+| 前端 | `app.py` | 480 | Streamlit Web 界面、对话管理、文件上传、结果展示 | agent, data_quality, explanation_display, dashboard |
+| 核心调度 | `src/agent.py` | 998 | 编排完整调用链、日期预处理、计划后检查、图表生成 | llm, rag, plan_generator, validators, whitelist, field_profile, result_explainer |
+| LLM 客户端 | `src/llm.py` | 12 | DeepSeek API 封装 | langchain_openai |
+| RAG 检索 | `src/rag.py` | 203 | 双 collection 向量检索 | langchain_community, Chroma, HuggingFace |
+| 计划生成 | `src/plan_generator.py` | 269 | LLM 计划生成 + 失败重试反思 | llm, validators |
+| 四层验证 | `src/validators.py` | 590 | L1-L4 计划校验 | jsonschema, pandas |
+| 白名单执行 | `src/whitelist.py` | 511 | 六种算子执行 + 资源限制 | validators, pandas, numpy |
+| 结果解释 | `src/result_explainer.py` | 952 | 确定性 Finding 提取 + LLM 建议 + 校验组装 | validators |
+| 解释展示 | `src/explanation_display.py` | 76 | Streamlit 解释渲染 | streamlit |
+| 字段画像 | `src/field_profile.py` | 100 | 纯 Python 字段画像生成 | pandas |
+| 数据质量 | `src/data_quality.py` | 267 | 纯 Python 数据质量检查 | pandas, numpy |
+| 首页仪表盘 | `src/dashboard.py` | 417 | 动态 KPI、字段分布、数据预览渲染 | pandas, matplotlib, streamlit |
+| 结果可视化 | `src/visualization.py` | 396 | 分组/趋势/同比/异常图表生成 | pandas, matplotlib |
 
 ### 2.3 数据流
 
@@ -677,7 +679,7 @@ DataPilot 的安全机制**显著降低**了任意代码执行风险，但不等
 | 指标 | 值 |
 |---|---|
 | 测试文件数 | 31 |
-| 测试结果 | 835 passed, 6 skipped |
+| 测试结果 | 942 passed, 6 skipped |
 | skipped 原因 | `test_llm_stability.py` 中 6 个测试需真实 DeepSeek API 连接 |
 
 测试覆盖范围包括：六种算子执行、L1-L4 验证、RAG 检索、结果解释、多对话隔离、通用 CSV 适配、异常检测、比率语义守卫、日期处理等。
