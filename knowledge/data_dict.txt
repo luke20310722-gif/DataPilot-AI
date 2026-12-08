@@ -1,0 +1,95 @@
+字段名：Row ID
+含义：行编号，唯一主键，整数int，无分析意义
+实例：32298
+
+字段名：Order ID
+含义：订单编号，字符串str，一个订单可含多行产品
+实例：CA-2012-124891
+
+字段名：Order Date
+含义：订单日期，CSV读取为object，可解析为日期datetime，范围2011-01-01至2014-12-31
+实例：2012-07-31
+
+字段名：Ship Date
+含义：发货日期，CSV读取为object，可解析为日期datetime，范围2011-01-03至2015-01-07
+实例：2012-07-31
+
+字段名：Ship Mode
+含义：发货方式，字符串str，枚举值：First Class / Same Day / Second Class / Standard Class
+实例：Same Day
+
+字段名：Customer ID
+含义：客户编号，字符串str
+实例：RH-19495
+
+字段名：Customer Name
+含义：客户姓名，字符串str
+实例：Rick Hansen
+
+字段名：Segment
+含义：客户细分（客户类型），字符串str，枚举值：Consumer / Corporate / Home Office
+实例：Consumer
+
+字段名：City
+含义：城市，字符串str
+实例：New York City
+
+字段名：State
+含义：州/省/地区（对应不同国家的一级行政区划），字符串str
+实例：New York
+
+字段名：Country
+含义：国家，字符串str
+实例：United States
+
+字段名：Postal Code
+含义：邮政编码，CSV读取为float64，约80.5%缺失（仅美国US有值，其他国家均为空）。本质是标识符，不应当作为普通数值参与求和或平均
+实例：10024.0
+
+字段名：Market
+含义：市场分区，字符串str，枚举值：US / APAC / EU / EMEA / LATAM / Africa / Canada
+实例：US
+
+字段名：Region
+含义：地理区域，字符串str，13个取值，与Market不是同一个地理层级，不能混为一谈。其中East/West/Central/North/South为US国内分区，Oceania/Southeast Asia等为市场级区域
+实例：East
+
+字段名：Product ID
+含义：产品编号，字符串str
+实例：TEC-AC-10003033
+
+字段名：Category
+含义：产品大类，字符串str，枚举值：Furniture / Office Supplies / Technology
+实例：Technology
+
+字段名：Sub-Category
+含义：产品子类别，字符串str，17个枚举值
+实例：Accessories
+
+字段名：Product Name
+含义：产品名称，字符串str
+实例：Plantronics CS510 - Over-the-Head monaural Wireless Headset System
+
+字段名：Sales
+含义：销售额，浮点数float，范围0.44至22638.48。币种单位尚未确认，不得默认不同Market的金额可以直接跨市场相加
+实例：2309.65
+
+字段名：Quantity
+含义：购买数量，整数int，范围1至14
+实例：7
+
+字段名：Discount
+含义：折扣，浮点数float，范围0.0至0.85，表示折扣比例而非百分比
+实例：0.1
+
+字段名：Profit
+含义：利润，浮点数float，范围-6599.98至8399.98。约24.4%的记录为负值，代表亏损记录，不应将负值误认为数据错误。币种单位尚未确认
+实例：762.1844999999998
+
+字段名：Shipping Cost
+含义：运费，浮点数float，范围0.002至933.57。币种单位尚未确认
+实例：933.57
+
+字段名：Order Priority
+含义：订单优先级，字符串str，枚举值：Critical / High / Medium / Low
+实例：Critical

@@ -1,0 +1,36 @@
+.env
+__pycache__/
+venv/
+.idea/
+.venv/
+backup/
+chroma_db/
+*.sqlite3
+*.db
+*.json
+# ===== 比赛期间未使用的视频素材 =====
+*.mp4
+*.mov
+*.avi
+*.mkv
+*.webm
+*.wmv
+*.flv
+*.m4v
+
+# ===== 临时性能测试文件 =====
+_perf_test_tmp.py
+
+# ===== 开发工具缓存 =====
+.codeartsdoer/
+.workbuddy/
+
+
+# ===== 历史比赛及开发素材 =====
+/_screenshots/
+/_verify_charts/
+/defense_ppt/
+
+# ===== 本地向量数据库备份 =====
+/chroma_db_backup/
+/chroma_db_old/
